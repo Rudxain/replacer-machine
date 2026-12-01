@@ -29,6 +29,8 @@ In 2024-2025, I had this same idea but with extra parameters:
 
 This impl is deterministic and non-sticky. If you want non-determinism, see [Thue](https://esolangs.org/wiki/Thue)
 
+In 2026, I was working on allowing the program to specify which replacements to print, and which occurrences to replace. `<` to replace-first, `>` to replace-last, `@` to replace-all, `.` (like brainfuck) prefix to print. I abandoned the idea because I want to keep the lang and impl simple.
+
 ## See also
 - [Slashalash](https://esolangs.org/wiki////)
 - [Replace](https://esolangs.org/wiki/Replace)
