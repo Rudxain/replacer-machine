@@ -31,6 +31,9 @@ This impl is deterministic and non-sticky. If you want non-determinism, see [Thu
 
 In 2026, I was working on allowing the program to specify which replacements to print, and which occurrences to replace. `<` to replace-first, `>` to replace-last, `@` to replace-all, `.` (like brainfuck) prefix to print. I abandoned the idea because I want to keep the lang and impl simple.
 
+## LICENSE
+[File at root](LICENSE) applies to whole repo (as usual), except [the Collatz example](./examples/collatz-radix11) which is licensed under `GPL-3.0-or-later`
+
 ## See also
 - [Slashalash](https://esolangs.org/wiki////)
 - [Replace](https://esolangs.org/wiki/Replace)
