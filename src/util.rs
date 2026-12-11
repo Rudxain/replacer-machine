@@ -8,7 +8,7 @@ fn replace_all<T: Clone + Eq>(s: &mut Vec<T>, pat: &[T], repl: &[T]) -> bool {
 	let mut is_match = false;
 	if pat.is_empty() {
 		is_match = true;
-		let mut out = Vec::with_capacity(s.len() + repl.len() * s.len());
+		let mut out = Vec::with_capacity(repl.len().strict_mul(s.len()).strict_add(s.len()));
 		for x in &*s {
 			out.extend_from_slice(repl);
 			out.push(x.clone());
@@ -21,21 +21,25 @@ fn replace_all<T: Clone + Eq>(s: &mut Vec<T>, pat: &[T], repl: &[T]) -> bool {
 	}
 	// let caller decide
 	let mut out = Vec::with_capacity(s.capacity());
-	let mut i = 0;
-	while let Some(ss) = s.get(i..(pat.len() + i)) {
+	let mut start = 0;
+	let mut end = pat.len();
+	while let Some(ss) = s.get(start..end) {
 		if ss == pat {
 			is_match = true;
 			out.extend_from_slice(repl);
-			i += pat.len();
-		} else {
-			out.push(s[i].clone());
-			#[expect(clippy::arithmetic_side_effects)]
-			{
-				i += 1;
+			start = end;
+			match end.checked_add(pat.len()) {
+				Some(e) => end = e,
+				_ => break,
 			}
+		} else {
+			out.push(s.get(start).unwrap_or_else(|| unreachable!()).clone());
+			start = start.checked_add(1).unwrap_or_else(|| unreachable!());
+			end = end.checked_add(1).unwrap_or_else(|| unreachable!());
 		}
 	}
-	out.extend_from_slice(&s[i..]);
+	// ASK: OOB?
+	out.extend_from_slice(&s[start..]);
 	*s = out;
 	is_match
 }
